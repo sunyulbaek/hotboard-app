@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HotBoard — 연구실을 위한 앱 · Mac · Windows · Android · iPhone</title>
-<meta name="description" content="Mac, Windows, Android용 HotBoard 앱을 내려받고, iPhone은 홈 화면에 추가하세요. 설치 도움말과 사용자 매뉴얼 v1.1.">
+<meta name="description" content="Mac, Windows, Android용 HotBoard 앱을 내려받고, iPhone은 홈 화면에 추가하세요. 설치 도움말과 사용자 매뉴얼 v1.2.">
 <meta property="og:title" content="HotBoard App">
 <meta property="og:description" content="연구실의 모든 소식, 이제 앱으로.">
 <meta property="og:image" content="assets/img/d-notices.webp">
@@ -244,12 +244,13 @@ footer{background:var(--ink);color:#8a8a8a;padding:64px 0;font-size:13px}footer 
 </div></section>
 
 <section class="s" id="manual"><div class="wrap">
-  <div class="sh reveal"><div class="no">06 — MANUAL</div><div><h2>사용자 매뉴얼<br>v1.1</h2><p>화면별 사용법과 관리자 기능을 한 권에. 2026년 12월 18일 사이트 기준, 24쪽 공개판입니다.</p></div></div>
+  <div class="sh reveal"><div class="no">06 — MANUAL</div><div><h2>사용자 매뉴얼<br>v1.2</h2><p>화면별 사용법과 관리자 기능을 한 권에. 29쪽 공개판입니다. 신입 가이드와 AI 도우미는 2026년 12월 21일, 나머지 화면은 12월 18일 기준입니다.</p></div></div>
   <div class="man reveal">
     <div>
-      <div class="cta" style="margin-bottom:40px"><a class="btn" href="manual/HotBoard_Manual_v1.1.pdf" download>PDF 내려받기 <span aria-hidden>↓</span></a><a class="btn ol" href="manual/HotBoard_Manual_v1.1.pdf" target="_blank" rel="noopener">브라우저에서 보기</a></div>
+      <div class="cta" style="margin-bottom:40px"><a class="btn" href="manual/HotBoard_Manual_v1.2.pdf" download>PDF 내려받기 <span aria-hidden>↓</span></a><a class="btn ol" href="manual/HotBoard_Manual_v1.2.pdf" target="_blank" rel="noopener">브라우저에서 보기</a></div>
       <div class="ver">
-        <div><span>NEW</span><p>2026.12.21 사이트 · 신입 가이드(로그인 없이 보기, 할 일 체크, 연구의 흐름, 핵심 그림, 평가지표, 학회와 저널), 신입별 진행 확인, 신입 가이드 · 논문 · 지도교수 이름의 공개 설정, 한 사람에 로그인 이메일 여러 개. 앱을 다시 받지 않아도 바로 보입니다.</p></div>
+        <div><span>v1.2</span><p>2026.12.21 · 신입 가이드(할 일 체크 · 연구의 흐름 · 핵심 그림 · 배경지식 수업), 논문 읽기와 AI 도우미, AI 설정, 탈퇴 처리 버튼과 알림, 휴대폰 조직도 편집</p></div>
+        <div><span>12.21</span><p>사이트 · 신입 가이드(로그인 없이 보기, 할 일 체크, 연구의 흐름, 핵심 그림, 평가지표, 학회와 저널), 신입별 진행 확인, 신입 가이드 · 논문 · 지도교수 이름의 공개 설정, 한 사람에 로그인 이메일 여러 개. 앱을 다시 받지 않아도 바로 보입니다.</p></div>
         <div><span>12.18</span><p>단체 알림(템플릿 · 변수 · 받는 분 전용 응답 버튼 · 입금 계좌), 앱 설치와 기기 푸시 알림, 인원 보드 팀 · 부팀장 관리, 조직도 묶음 정렬, 협력자 묶음 편집 — 이 페이지에서 먼저 소개하고 다음 판 매뉴얼에 넣습니다.</p></div>
         <div><span>v1.1</span><p>2026.12.18 · 논문 편집기 팀 선택 · 대표 팀, 관리자 갤러리 · 홈페이지 명단 연동, 사진 WebP 자동 변환 · 휴대폰 사진 25MB · HEIC, 기존 구성원 바로 로그인 · 연구실 기간 본인 수정</p></div>
         <div><span>v1.0</span><p>2026.12.16 · 첫 판. 스터디 · 논문 · 멤버 · 인턴 · 자료실 · 권한 · 요금제</p></div>
@@ -285,7 +286,7 @@ fetch('https://api.github.com/repos/sunyulbaek/hotboard-app/releases/latest').th
   });
 }).catch(function(){});
 // manual thumbnails (pages listed in manual/pages.json)
-fetch('manual/pages.json').then(function(r){return r.json()}).then(function(list){var b=document.getElementById('book');list.forEach(function(p){var a=document.createElement('a');a.href='manual/HotBoard_Manual_v1.1.pdf#page='+p.page;a.target='_blank';a.rel='noopener';var i=new Image();i.src='manual/'+p.src;i.alt='매뉴얼 '+p.page+'쪽';i.loading='lazy';a.appendChild(i);b.appendChild(a);});}).catch(function(){});
+fetch('manual/pages.json').then(function(r){return r.json()}).then(function(list){var b=document.getElementById('book');list.forEach(function(p){var a=document.createElement('a');a.href='manual/HotBoard_Manual_v1.2.pdf#page='+p.page;a.target='_blank';a.rel='noopener';var i=new Image();i.src='manual/'+p.src;i.alt='매뉴얼 '+p.page+'쪽';i.loading='lazy';a.appendChild(i);b.appendChild(a);});}).catch(function(){});
 // reveal on scroll
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});els.forEach(function(e){io.observe(e)});})();
 </script>
