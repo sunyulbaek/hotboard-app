@@ -89,6 +89,8 @@ section.s{padding:140px 0}
 .ws figure{margin:0}.ws figcaption{margin-top:20px;display:grid;grid-template-columns:48px 1fr;gap:8px}.ws figcaption span{font-size:13px;color:var(--mute);font-weight:700;padding-top:3px}
 .ws figcaption b{font-size:22px;letter-spacing:-.03em;display:block;margin-bottom:6px}.ws figcaption p{margin:0;color:#666;line-height:1.6;font-size:15px}
 @media(max-width:820px){.ws{grid-template-columns:1fr}}
+/* guide */
+#guide{border-top:1px solid var(--line)}#guide .pts{border-color:var(--line)}#guide .pts p{color:#666}#guide .pts .k{color:var(--mute)}#guide .phone{box-shadow:0 24px 50px rgba(0,0,0,.18),inset 0 0 0 1.5px #3a3a3c}#guide .res p{color:#666}#guide .res .btn{margin-top:24px}
 /* mobile strip */
 .stone{background:var(--stone)}
 .strip{display:flex;gap:28px;overflow-x:auto;padding:12px 4px 40px;scroll-snap-type:x mandatory}
@@ -107,7 +109,7 @@ footer{background:var(--ink);color:#8a8a8a;padding:64px 0;font-size:13px}footer 
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#top"><i>H</i>HotBoard</a>
-  <nav><a href="#download">Download</a><a href="#notices">Notices</a><a href="#workspace">Workspace</a><a href="#mobile">Mobile</a><a href="#manual">Manual</a></nav>
+  <nav><a href="#download">Download</a><a href="#notices">Notices</a><a href="#workspace">Workspace</a><a href="#guide">Guide</a><a href="#mobile">Mobile</a><a href="#manual">Manual</a></nav>
   <a class="open" href="https://hotboard-beta.vercel.app/" target="_blank" rel="noopener">웹에서 열기 ↗</a>
 </div></header>
 
@@ -215,8 +217,23 @@ footer{background:var(--ink);color:#8a8a8a;padding:64px 0;font-size:13px}footer 
   </div>
 </div></section>
 
+<section class="s light" id="guide"><div class="wrap">
+  <div class="sh reveal"><div class="no">04 — GUIDE</div><div><h2>신입은 여기서<br>시작해요.</h2><p>무엇을 먼저 하고, 읽고, 익히면 되는지 연구실마다 한 페이지에 모았습니다. 로그인하지 않아도 볼 수 있고, 로그인하면 체크한 곳부터 이어집니다.</p></div></div>
+  <div class="nt reveal">
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>hotboard-beta.vercel.app/labs/…/guide</span></div><img src="assets/img/d-guide-flow.webp" alt="신입 가이드의 연구의 흐름: 앞선 연구에서 연구실 논문까지 가지로 이어진 화면" loading="lazy"></div>
+    <div class="phone"><img src="assets/img/m-guide.webp" alt="휴대폰에서 본 신입 가이드의 첫날부터 첫 달까지 할 일" loading="lazy"></div>
+  </div>
+  <div class="pts reveal">
+    <div><span class="k">ROADMAP</span><b>첫날부터 첫 달까지</b><p>할 일을 순서대로 체크합니다. 누르면 논문, 데이터셋, 자료로 바로 이동합니다.</p></div>
+    <div><span class="k">FLOW</span><b>연구의 흐름</b><p>앞선 연구에서 우리 연구실 논문까지 가지로 이어 보고, 누르면 설명과 그림이 펼쳐집니다.</p></div>
+    <div><span class="k">BASICS</span><b>알아둘 것 한곳에</b><p>평가지표, 용어, 데이터셋, 학회와 저널을 찾아보기 쉽게 정리합니다.</p></div>
+    <div><span class="k">PROGRESS</span><b>어디까지 했는지</b><p>신입은 자기 진행을, 관리자는 로그인한 사람의 진행을 봅니다.</p></div>
+  </div>
+  <div class="res reveal"><div><h3>고치는 사람도 편하게.</h3><p>학회, 평가지표, 할 일은 자주 쓰는 목록에서 고르고, 그림은 여러 장을 한 번에 올립니다. 외부 공개는 관리자가 언제든 끌 수 있습니다.</p><a class="btn" href="https://hotboard-beta.vercel.app/labs/imsi/guide" target="_blank" rel="noopener">IMSI Lab 가이드 보기 <span aria-hidden>↗</span></a></div><div class="browser"><div class="bar"><i></i><i></i><i></i><span>핵심 그림</span></div><img src="assets/img/d-guide-figures.webp" alt="신입 가이드의 핵심 그림 모음" loading="lazy"></div></div>
+</div></section>
+
 <section class="s stone" id="mobile"><div class="wrap">
-  <div class="sh reveal" style="border-color:var(--ink)"><div class="no">04 — MOBILE</div><div><h2>손안에서도<br>그대로.</h2><p>휴대폰 홈 화면에 설치하면 주소창 없이 앱처럼 열립니다. 알림을 누르면 해당 화면으로 바로 이동합니다.</p></div></div>
+  <div class="sh reveal" style="border-color:var(--ink)"><div class="no">05 — MOBILE</div><div><h2>손안에서도<br>그대로.</h2><p>휴대폰 홈 화면에 설치하면 주소창 없이 앱처럼 열립니다. 알림을 누르면 해당 화면으로 바로 이동합니다.</p></div></div>
   <div class="strip reveal">
     <figure><div class="phone"><img src="assets/img/m-home.webp" alt="모바일 홈" loading="lazy"></div><figcaption>Today<small>오늘 일정과 내 역할</small></figcaption></figure>
     <figure><div class="phone"><img src="assets/img/m-noti.webp" alt="모바일 알림함" loading="lazy"></div><figcaption>알림함<small>기기 알림 켜기</small></figcaption></figure>
@@ -227,12 +244,13 @@ footer{background:var(--ink);color:#8a8a8a;padding:64px 0;font-size:13px}footer 
 </div></section>
 
 <section class="s" id="manual"><div class="wrap">
-  <div class="sh reveal"><div class="no">05 — MANUAL</div><div><h2>사용자 매뉴얼<br>v1.1</h2><p>화면별 사용법과 관리자 기능을 한 권에. 2026년 12월 18일 사이트 기준, 24쪽 공개판입니다.</p></div></div>
+  <div class="sh reveal"><div class="no">06 — MANUAL</div><div><h2>사용자 매뉴얼<br>v1.1</h2><p>화면별 사용법과 관리자 기능을 한 권에. 2026년 12월 18일 사이트 기준, 24쪽 공개판입니다.</p></div></div>
   <div class="man reveal">
     <div>
       <div class="cta" style="margin-bottom:40px"><a class="btn" href="manual/HotBoard_Manual_v1.1.pdf" download>PDF 내려받기 <span aria-hidden>↓</span></a><a class="btn ol" href="manual/HotBoard_Manual_v1.1.pdf" target="_blank" rel="noopener">브라우저에서 보기</a></div>
       <div class="ver">
-        <div><span>NEW</span><p>2026.12.18 사이트 · 단체 알림(템플릿 · 변수 · 받는 분 전용 응답 버튼 · 입금 계좌), 앱 설치와 기기 푸시 알림, 인원 보드 팀 · 부팀장 관리, 조직도 묶음 정렬, 협력자 묶음 편집 — 이 페이지에서 먼저 소개하고 다음 판 매뉴얼에 넣습니다.</p></div>
+        <div><span>NEW</span><p>2026.12.21 사이트 · 신입 가이드(로그인 없이 보기, 할 일 체크, 연구의 흐름, 핵심 그림, 평가지표, 학회와 저널), 신입별 진행 확인, 신입 가이드 · 논문 · 지도교수 이름의 공개 설정, 한 사람에 로그인 이메일 여러 개. 앱을 다시 받지 않아도 바로 보입니다.</p></div>
+        <div><span>12.18</span><p>단체 알림(템플릿 · 변수 · 받는 분 전용 응답 버튼 · 입금 계좌), 앱 설치와 기기 푸시 알림, 인원 보드 팀 · 부팀장 관리, 조직도 묶음 정렬, 협력자 묶음 편집 — 이 페이지에서 먼저 소개하고 다음 판 매뉴얼에 넣습니다.</p></div>
         <div><span>v1.1</span><p>2026.12.18 · 논문 편집기 팀 선택 · 대표 팀, 관리자 갤러리 · 홈페이지 명단 연동, 사진 WebP 자동 변환 · 휴대폰 사진 25MB · HEIC, 기존 구성원 바로 로그인 · 연구실 기간 본인 수정</p></div>
         <div><span>v1.0</span><p>2026.12.16 · 첫 판. 스터디 · 논문 · 멤버 · 인턴 · 자료실 · 권한 · 요금제</p></div>
       </div>
