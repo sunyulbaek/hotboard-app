@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HotBoard — 연구실을 위한 앱 · Mac · Windows · Android · iPhone</title>
-<meta name="description" content="HotBoard를 Mac, Windows, Android, iPhone에 앱으로 설치하고 스터디 모집·단체 알림을 기기 알림으로 받으세요. 사용자 매뉴얼 v1.1.">
+<meta name="description" content="Mac, Windows, Android용 HotBoard 앱을 내려받고, iPhone은 홈 화면에 추가하세요. 설치 도움말과 사용자 매뉴얼 v1.1.">
 <meta property="og:title" content="HotBoard App">
 <meta property="og:description" content="연구실의 모든 소식, 이제 앱으로.">
 <meta property="og:image" content="assets/img/d-notices.webp">
@@ -14,7 +14,7 @@
 <style>
 :root{--ink:#0a0a0a;--ink2:#1a1a1a;--mute:#8a8a8a;--line:#e5e5e5;--paper:#fff;--stone:#f3f3f1;--max:1240px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit}img{display:block;max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
 /* nav */
@@ -63,6 +63,13 @@ section.s{padding:140px 0}
 .qr{display:grid;grid-template-columns:160px 1fr auto;gap:32px;align-items:center;margin-top:48px;padding:32px;background:var(--ink);color:#fff}
 .qr img{background:#fff;padding:12px;width:160px;height:160px}.qr h3{font-size:24px;margin:0 0 8px;letter-spacing:-.03em}.qr p{margin:0;color:#aaa;line-height:1.6}
 @media(max-width:820px){.qr{grid-template-columns:1fr;text-align:left}}
+.os .get{height:52px;padding:0 18px;justify-content:space-between;margin:0 0 24px}.os .get[aria-disabled]{background:transparent;color:var(--mute);border-color:var(--line);pointer-events:none;transform:none}
+.os .size{display:block;min-height:1.5em;margin-top:4px}.os.me{order:-1}.os .ic{margin-bottom:36px}.soon{margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:#555}
+.hint{margin:16px 0 0;font-size:14px;color:#a5a5a5}.inapp{margin:-32px 0 32px;padding:18px 20px;background:var(--ink);color:#fff;font-size:15px;line-height:1.6}
+.help{margin-top:72px;scroll-margin-top:96px}.help h3{font-size:28px;letter-spacing:-.03em;margin:0 0 12px}.help>p{color:#555;line-height:1.7;max-width:720px;margin:0 0 28px}.help>p b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--ink)}.cols>div{padding-top:22px;scroll-margin-top:80px}.cols h4{font-size:18px;letter-spacing:-.02em;margin:0 0 12px}.cols ol{margin:0 0 12px;padding-left:18px;display:flex;flex-direction:column;gap:8px}.cols ol,.cols p{font-size:15px;line-height:1.65;color:#444}.cols p{margin:0}.cols b{color:var(--ink)}
+@media(max-width:820px){.cols{grid-template-columns:1fr;gap:8px}.help{margin-top:56px}}
+.web{margin-top:32px;font-size:14px;line-height:1.7;color:#555}.web summary{cursor:pointer;padding:12px 0;font-weight:600}.web p{margin:4px 0 12px;max-width:720px}.web ul{margin:0 0 12px;padding-left:18px}.web b{color:var(--ink)}
 /* notices */
 .dark{background:var(--ink);color:#fff}.dark .sh{border-color:#fff}.dark .sh p{color:#a5a5a5}
 .nt{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start}
@@ -107,11 +114,12 @@ footer{background:var(--ink);color:#8a8a8a;padding:64px 0;font-size:13px}footer 
 <main id="top">
 <section class="hero"><div class="wrap">
   <div>
-    <p class="eye">HotBoard App · v1.1 · BAEKCODE</p>
+    <p class="eye">HotBoard App · BAEKCODE</p>
     <h1>Lab, <em>in</em><br>your pocket.</h1>
-    <p class="lead">연구실의 스터디 · 멤버 · 단체 알림을 Mac, Windows, Android, iPhone에서. 설치 파일 없이 1분이면 앱이 되고, 새 소식은 기기 알림으로 바로 옵니다.</p>
-    <div class="cta"><a class="btn w" href="#download">앱 설치하기 <span aria-hidden>↓</span></a><a class="btn o" href="#manual">사용자 매뉴얼</a></div>
-    <div class="meta"><div><b>4</b>플랫폼</div><div><b>0 MB</b>설치 파일</div><div><b>Push</b>기기 알림</div><div><b>v1.1</b>2026.12.18</div></div>
+    <p class="lead">연구실의 스터디 · 멤버 · 단체 알림을 Mac, Windows, Android, iPhone에서. 앱을 받아 설치하고, 쓰던 계정으로 로그인하세요.</p>
+    <div class="cta"><a class="btn w" id="hero-get" href="#download">앱 받기 <span aria-hidden="true">↓</span></a><a class="btn o" id="hero-all" href="#manual">사용자 매뉴얼</a></div>
+    <p class="hint" id="hero-hint" hidden></p>
+    <div class="meta"><div><b>4</b>플랫폼</div><div><b>1분</b>설치</div><div><b>무료</b>내려받기</div><div><b id="ver">최신</b>앱 버전</div></div>
   </div>
   <div class="phones" aria-hidden="true">
     <div class="phone p1"><img src="assets/img/m-notice.webp" alt=""></div>
@@ -120,34 +128,66 @@ footer{background:var(--ink);color:#8a8a8a;padding:64px 0;font-size:13px}footer 
 </div></section>
 
 <section class="s" id="download"><div class="wrap">
-  <div class="sh reveal"><div class="no">01 — DOWNLOAD</div><div><h2>어디서든,<br>같은 HotBoard.</h2><p>HotBoard는 웹 앱(PWA)입니다. 스토어 심사 없이 늘 최신 버전이 열리고, 설치와 삭제는 일반 앱과 같습니다. 쓰는 기기를 고르세요.</p></div></div>
+  <div class="sh reveal"><div class="no">01 — DOWNLOAD</div><div><h2>어디서든,<br>같은 HotBoard.</h2><p>쓰는 기기의 앱을 받으세요. 앱을 열면 늘 최신 화면이 나와서, 앱을 다시 받을 일은 거의 없어요.</p></div></div>
+  <p class="inapp" id="inapp" hidden></p>
   <div class="dl reveal">
+    <article class="os" data-os="android">
+      <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+      <h3>Android</h3><p class="req">Android 8 이상 · 갤럭시 포함<span class="size" data-size="HotBoard-Android.apk"></span></p>
+      <a class="btn get" data-file="HotBoard-Android.apk" href="https://github.com/sunyulbaek/hotboard-app/releases/latest/download/HotBoard-Android.apk">Android 앱 받기 <span aria-hidden="true">↓</span></a>
+      <ol><li>받은 파일을 눌러 설치해요.</li><li>"출처를 알 수 없는 앱" 안내가 나오면 허용해요.</li><li>홈 화면의 HotBoard를 열고 로그인해요.</li></ol>
+      <a class="go" href="#help-android">경고가 나오나요? <span aria-hidden="true">↓</span></a>
+    </article>
+    <article class="os" data-os="ios" id="iphone">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg>
+      <h3>iPhone</h3><p class="req">iOS 16.4 이상 · iPad 포함<span class="size"></span></p>
+      <a class="btn get" href="https://hotboard-beta.vercel.app/" target="_blank" rel="noopener">Safari로 열기 <span aria-hidden="true">↗</span></a>
+      <ol><li>Safari로 HotBoard를 열어요.</li><li>공유 버튼(□↑) → "홈 화면에 추가" → "추가"를 눌러요.</li><li>홈 화면의 HotBoard를 열고 로그인해요.</li></ol>
+      <p class="soon">App Store 앱은 준비하고 있어요. 그동안은 홈 화면에 추가해서 쓰세요.</p>
+    </article>
     <article class="os" data-os="mac">
       <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4 1.2 0 1.6-.8 3-.8s1.8.8 3.1.8c1.3 0 2.1-1.2 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.4-.9-2.4-4.1zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>
-      <h3>Mac</h3><p class="req">Chrome · Edge · Safari 17+</p>
-      <ol><li>Chrome이나 Edge로 HotBoard에 로그인</li><li>주소창 오른쪽 설치 아이콘(⊕) 클릭<br>Safari는 파일 → "Dock에 추가"</li><li>Dock의 HotBoard에서 알림 켜기</li></ol>
-      <a class="go" href="https://hotboard-beta.vercel.app/app#os-mac" target="_blank" rel="noopener">설치 안내 <span>→</span></a>
+      <h3>Mac</h3><p class="req">macOS 13 이상 · Apple 칩, Intel<span class="size" data-size="HotBoard-Mac.dmg"></span></p>
+      <a class="btn get" data-file="HotBoard-Mac.dmg" href="https://github.com/sunyulbaek/hotboard-app/releases/latest/download/HotBoard-Mac.dmg">Mac 앱 받기 <span aria-hidden="true">↓</span></a>
+      <ol><li>받은 파일을 열어요.</li><li>HotBoard를 응용 프로그램 폴더로 끌어다 놓아요.</li><li>HotBoard를 열고 로그인해요.</li></ol>
+      <a class="go" href="#help-mac">경고가 나오나요? <span aria-hidden="true">↓</span></a>
     </article>
     <article class="os" data-os="windows">
       <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.1H3zM11.3 3.9 21 2.5v8.6h-9.7zM3 12h7.4v7.1L3 18zm8.3 0H21v8.6l-9.7-1.4z"/></svg>
-      <h3>Windows</h3><p class="req">Edge · Chrome</p>
-      <ol><li>Edge나 Chrome으로 HotBoard에 로그인</li><li>주소창의 앱 설치 아이콘, 또는 메뉴 → 앱 → "HotBoard 설치"</li><li>작업 표시줄에 고정하고 알림 켜기</li></ol>
-      <a class="go" href="https://hotboard-beta.vercel.app/app#os-windows" target="_blank" rel="noopener">설치 안내 <span>→</span></a>
-    </article>
-    <article class="os" data-os="android">
-      <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
-      <h3>Android</h3><p class="req">Chrome · Samsung Internet</p>
-      <ol><li>Chrome으로 HotBoard 열기</li><li>아래 "앱 설치", 또는 ⋮ → "앱 설치"</li><li>홈 화면의 HotBoard에서 알림 허용</li></ol>
-      <a class="go" href="https://hotboard-beta.vercel.app/app#os-android" target="_blank" rel="noopener">설치 안내 <span>→</span></a>
-    </article>
-    <article class="os" data-os="ios">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg>
-      <h3>iPhone</h3><p class="req">iOS 16.4+ · Safari</p>
-      <ol><li>Safari로 HotBoard 열기</li><li>공유(□↑) → "홈 화면에 추가"</li><li>홈 화면의 HotBoard 앱에서 알림 켜기 → 허용</li></ol>
-      <a class="go" href="https://hotboard-beta.vercel.app/app#os-ios" target="_blank" rel="noopener">설치 안내 <span>→</span></a>
+      <h3>Windows</h3><p class="req">Windows 10 이상 · 64비트<span class="size" data-size="HotBoard-Windows.exe"></span></p>
+      <a class="btn get" data-file="HotBoard-Windows.exe" href="https://github.com/sunyulbaek/hotboard-app/releases/latest/download/HotBoard-Windows.exe">Windows 앱 받기 <span aria-hidden="true">↓</span></a>
+      <ol><li>받은 파일을 실행해요.</li><li>설치가 끝나면 HotBoard가 저절로 열려요.</li><li>로그인한 뒤 작업 표시줄에 고정해 두세요.</li></ol>
+      <a class="go" href="#help-windows">경고가 나오나요? <span aria-hidden="true">↓</span></a>
     </article>
   </div>
-  <div class="qr reveal"><img src="assets/img/qr-app.svg" alt="HotBoard 앱 설치 페이지 QR 코드"><div><h3>휴대폰 카메라로 스캔하세요.</h3><p>설치 안내 페이지가 열립니다. 아이폰은 반드시 Safari에서 "홈 화면에 추가"로 설치해야 알림을 받을 수 있어요.</p></div><a class="btn w" href="https://hotboard-beta.vercel.app/app" target="_blank" rel="noopener">설치 페이지 ↗</a></div>
+
+  <div class="help reveal" id="help">
+    <h3>처음 한 번, 경고가 나와요</h3>
+    <p>HotBoard는 아직 스토어나 유료 인증서에 등록하지 않은 앱이라서, 기기가 "확인되지 않은 앱"이라고 알려 줘요. 이 페이지에서 받은 파일이라면 아래대로 열면 되고, 다음부터는 나오지 않아요. 다른 곳에서 받은 파일은 열지 마세요.</p>
+    <div class="cols">
+      <div id="help-android"><h4>Android · 갤럭시</h4><ol><li>"출처를 알 수 없는 앱" 안내에서 <b>설정</b>을 눌러요.</li><li><b>이 출처 허용</b>을 켜고 뒤로 가서 <b>설치</b>를 눌러요.</li></ol><p>갤럭시에서 설치가 막히면 설정 → 보안 및 개인정보 보호 → <b>보안 위험 자동 차단</b>을 잠시 끄고 설치한 다음, 꼭 다시 켜 주세요.</p></div>
+      <div id="help-windows"><h4>Windows</h4><ol><li>"Windows의 PC 보호" 창에서 <b>추가 정보</b>를 눌러요.</li><li>아래에 생긴 <b>실행</b>을 눌러요.</li></ol><p>브라우저가 받기를 막으면 다운로드 목록에서 ⋯ → <b>유지</b>를 눌러요.</p></div>
+      <div id="help-mac"><h4>Mac</h4><ol><li>HotBoard를 한 번 열고, 경고 창에서 <b>완료</b>를 눌러요.</li><li><b>시스템 설정 → 개인정보 보호 및 보안</b>을 열고 아래로 내려요.</li><li>HotBoard 옆의 <b>그래도 열기</b>를 누르고 Mac 암호를 입력해요.</li></ol></div>
+    </div>
+  </div>
+
+  <div class="help reveal" id="two">
+    <h3>HotBoard가 두 개 보이나요?</h3>
+    <p>전에 브라우저로 설치한 HotBoard와 새로 받은 앱이 함께 있는 거예요. <b>새로 받은 앱을 남기고, 브라우저로 설치한 것은 지우세요.</b> 글과 자료는 계정에 저장되어 있어서 지워도 사라지지 않아요. 다만 내려받는 앱에는 아직 기기 알림이 오지 않아요. 기기 알림이 꼭 필요하면 준비될 때까지 브라우저로 설치한 것을 쓰세요.</p>
+    <div class="cols">
+      <div><h4>Android · 갤럭시</h4><p>HotBoard 아이콘을 길게 눌러 <b>삭제</b>(또는 설치 삭제)해요. 어느 쪽인지 모르겠다면 둘 다 지우고 이 페이지에서 앱만 다시 받는 게 가장 쉬워요.</p></div>
+      <div><h4>Windows</h4><p>창 위쪽에 ⋯ 이나 ⋮ 버튼이 있으면 브라우저로 설치한 거예요. 그 버튼을 눌러 <b>HotBoard 제거</b>를 골라요.</p></div>
+      <div><h4>Mac</h4><p>창 오른쪽 위에 ⋮ 버튼이 있으면 브라우저로 설치한 거예요. 그 버튼을 눌러 <b>HotBoard 제거</b>를 골라요. Safari로 추가했다면 홈 폴더의 응용 프로그램 폴더에서 지워요.</p></div>
+    </div>
+  </div>
+
+  <div class="qr reveal"><img src="assets/img/qr-app.svg" alt="HotBoard 앱 설치 페이지 QR 코드"><div><h3>휴대폰에도 설치하세요.</h3><p>카메라로 스캔하면 휴대폰에서 설치 페이지가 열려요. Android는 앱을 받고, iPhone은 Safari에서 홈 화면에 추가해요.</p></div><a class="btn w" href="https://hotboard-beta.vercel.app/app" target="_blank" rel="noopener">설치 페이지 ↗</a></div>
+  <details class="web" id="web"><summary>파일 없이 브라우저로 설치하기</summary>
+    <p>앱 파일을 받을 수 없는 컴퓨터라면 이렇게 쓸 수 있어요. 앱과 함께 설치하면 HotBoard가 두 개 보이니 하나만 고르세요.</p>
+    <ul><li><b>Mac</b> Chrome · Edge 주소창 오른쪽의 설치 아이콘을 누르거나, Safari에서 파일 → "Dock에 추가"</li><li><b>Windows</b> Edge · Chrome 주소창의 앱 설치 아이콘, 또는 메뉴 → 앱 → "HotBoard 설치"</li><li><b>Android</b> Chrome에서 ⋮ → "앱 설치"</li></ul>
+    <p>기기 알림은 아직 iPhone 홈 화면에 추가한 HotBoard와 브라우저로 설치한 HotBoard에서만 와요. 내려받는 앱의 기기 알림은 준비하고 있어요. 앱 안의 알림함은 똑같이 쓸 수 있어요.</p>
+    <a href="https://hotboard-beta.vercel.app/app" target="_blank" rel="noopener">브라우저 설치 안내 ↗</a>
+  </details>
 </div></section>
 
 <section class="s dark" id="notices"><div class="wrap">
@@ -205,8 +245,27 @@ footer{background:var(--ink);color:#8a8a8a;padding:64px 0;font-size:13px}footer 
 <footer><div class="wrap"><div><b>HotBoard</b><br><br>© 2026 BAEKCODE (백코드) · Developed by Sunyul Baek.</div><div><a href="https://hotboard-beta.vercel.app/" style="text-decoration:none">hotboard-beta.vercel.app ↗</a></div></div></footer>
 
 <script>
-// highlight this device's tile
-(function(){var u=navigator.userAgent,os=/iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':/Windows/.test(u)?'windows':/Mac/.test(u)?'mac':'';var el=os&&document.querySelector('.os[data-os="'+os+'"]');if(el)el.classList.add('me');})();
+// this device's app first, also in the hero
+var UA=navigator.userAgent,NAME={mac:'Mac',windows:'Windows',android:'Android'};
+var OS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(UA)?'android':/Windows/.test(UA)?'windows':/Macintosh/.test(UA)?'mac':'';
+(function(){
+  var el=OS&&document.querySelector('.os[data-os="'+OS+'"]');if(!el)return;el.classList.add('me');
+  var get=document.getElementById('hero-get'),all=document.getElementById('hero-all');
+  get.firstChild.data=NAME[OS]?NAME[OS]+' 앱 받기 ':'iPhone에 추가하기 ';get.href=NAME[OS]?el.querySelector('.get').href:'#iphone';
+  all.textContent='다른 기기';all.href='#download';
+  if(/KAKAOTALK|NAVER\(|Instagram|FBA[NV]|Line\//i.test(UA)){var n=document.getElementById('inapp');n.hidden=false;n.textContent=OS==='ios'?'지금은 다른 앱 안에서 보고 있어요. 공유나 ⋯ 메뉴에서 Safari로 연 다음 진행해 주세요.':'지금은 다른 앱 안에서 보고 있어요. 받기가 안 되면 ⋯ 메뉴에서 "다른 브라우저로 열기"를 눌러 주세요.';}
+})();
+// version and size from GitHub; without an answer the buttons simply stay as they are
+fetch('https://api.github.com/repos/sunyulbaek/hotboard-app/releases/latest').then(function(r){if(r.ok)return r.json();if(r.status===404)return{assets:[]};throw 0;}).then(function(rel){
+  var v=(/\d+(\.\d+)+/.exec(rel.tag_name||'')||[])[0];if(v)document.getElementById('ver').textContent='v'+v;
+  var have={};(rel.assets||[]).forEach(function(a){have[a.name]=Math.max(1,Math.round(a.size/1048576))+' MB';});
+  document.querySelectorAll('.get[data-file]').forEach(function(b){
+    var f=b.dataset.file,size=have[f],mine=b.closest('.os').classList.contains('me'),hero=document.getElementById('hero-get'),hint=document.getElementById('hero-hint');
+    if(size){var t=(v?'버전 '+v+' · ':'')+size;document.querySelector('[data-size="'+f+'"]').textContent=t;if(mine){hint.textContent=t;hint.hidden=false;}return;}
+    b.removeAttribute('href');b.setAttribute('aria-disabled','true');b.textContent='곧 받을 수 있어요';
+    if(mine){hero.href='#web';hero.firstChild.data='브라우저로 설치하기 ';document.getElementById('web').open=true;}
+  });
+}).catch(function(){});
 // manual thumbnails (pages listed in manual/pages.json)
 fetch('manual/pages.json').then(function(r){return r.json()}).then(function(list){var b=document.getElementById('book');list.forEach(function(p){var a=document.createElement('a');a.href='manual/HotBoard_Manual_v1.1.pdf#page='+p.page;a.target='_blank';a.rel='noopener';var i=new Image();i.src='manual/'+p.src;i.alt='매뉴얼 '+p.page+'쪽';i.loading='lazy';a.appendChild(i);b.appendChild(a);});}).catch(function(){});
 // reveal on scroll
